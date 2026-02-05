@@ -1,12 +1,16 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-import '../main.dart';
+import '../../main.dart';
 
-class Login extends StatelessWidget {
-  const Login({super.key});
+class CambioClave extends StatelessWidget{
+  const CambioClave({super.key});
 
   @override
   Widget build(BuildContext context) {
+    var clave1 = TextEditingController();
+    var clave2 = TextEditingController();
+
     return Scaffold(
       body: Padding(
         padding: const EdgeInsets.all(24),
@@ -16,20 +20,22 @@ class Login extends StatelessWidget {
           children: [
             const SizedBox(height: 24),
             const Text(
-              'Inicio de Sesión',
+              'Cambio contraseña',
               style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
-            const Icon(Icons.person, size: 50,),
+            const Icon(Icons.lock_reset, size: 50,),
 
             Row(
               children: [
-                const Icon(Icons.person_outline, size: 30),
-                const
+                const Icon(Icons.lock_open_rounded, size: 30),
+
                 Expanded(child:
                 TextField(
+                  controller: clave1,
+                  obscureText: true,
                   decoration: const InputDecoration(
-                    hintText: 'Usuario',
+                    hintText: 'Nueva contraseña',
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -38,12 +44,13 @@ class Login extends StatelessWidget {
             ),
             Row(
               children: [
-                const Icon(Icons.lock_open_outlined, size: 30),
-                const
+                const Icon(Icons.lock_open_rounded, size: 30),
+
                 Expanded(child:
                 TextField(
+                  controller: clave2,
                   decoration: const InputDecoration(
-                    hintText: 'Contraseña',
+                    hintText: 'Repetir nueva contraseña',
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -52,21 +59,35 @@ class Login extends StatelessWidget {
             ),
 
             SizedBox(
-              width: double.infinity, // ocupa todo el ancho disponible
+              width: double.infinity,
               height: 46,
               child: FilledButton(
                 onPressed: () {
-                  Navigator.pushReplacementNamed(
-                    context,
-                    Rutas.clave,
+                  if(clave1.text == "" && clave2.text == ""){
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar( content: Text("Ingrese una contraseña"),
+                      ),
+                    );
+                    return;
+                  }
+
+                  if(clave1.text == clave2.text){
+                    Navigator.pushReplacementNamed(
+                      context,
+                      Rutas.home,
+                    );
+                    return;
+                  }
+
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar( content: Text("Las contraseñas no coinciden"),
+                    ),
                   );
                 },
                 child: const Row(
                   mainAxisAlignment: MainAxisAlignment.center, // centra texto + icono
                   children: [
-                    Text('Ingresar'),
-                    SizedBox(width: 8), // espacio entre texto e ícono
-                    Icon(Icons.login_outlined),
+                    Text('Cambiar contraseña'),
                   ],
                 ),
               ),
